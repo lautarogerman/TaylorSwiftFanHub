@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taylor Swift Fan Hub</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">✦ Taylor Swift Fan Hub</div>
+  <nav class="main-nav">
+    <button class="nav-btn active" data-section="home">Inicio</button>
+    <button class="nav-btn" data-section="discography">Discografía</button>
+    <button class="nav-btn" data-section="forum">Foro</button>
+    <button class="nav-btn" data-section="news">Noticias</button>
+    <button class="nav-btn" data-section="account">Cuenta</button>
+  </nav>
+  <div class="session-info" id="sessionInfo"></div>
+</header>
+
+<main>
+
+  <!-- INICIO / CARRUSEL -->
+  <section id="home" class="page active">
+    <h1 class="hero-title">Bienvenida a la era que elijas</h1>
+    <p class="hero-subtitle">Un recorrido por los álbumes, eras y momentos de Taylor Swift.</p>
+
+    <div class="carousel" id="carousel">
+      <button class="carousel-arrow left" id="carouselPrev" aria-label="Anterior">&#10094;</button>
+      <div class="carousel-track-wrap">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+      <button class="carousel-arrow right" id="carouselNext" aria-label="Siguiente">&#10095;</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+    <p class="placeholder-note">* Imágenes de marcador de posición por álbum/era — reemplazables por fotos reales.</p>
+  </section>
+
+  <!-- DISCOGRAFÍA -->
+  <section id="discography" class="page">
+    <h2>Discografía</h2>
+    <div class="album-grid" id="albumGrid"></div>
+
+    <div id="albumDetail" class="album-detail hidden">
+      <button class="back-btn" id="backToAlbums">&larr; Volver a los álbumes</button>
+      <h3 id="albumDetailTitle"></h3>
+      <ol class="track-list" id="trackList"></ol>
+    </div>
+  </section>
+
+  <!-- FORO -->
+  <section id="forum" class="page">
+    <h2>Foro de fans</h2>
+    <p class="section-subtitle">Compartí información, teorías y novedades sobre la artista.</p>
+
+    <div id="forumLoginNotice" class="notice hidden">
+      Iniciá sesión para poder publicar en el foro.
+    </div>
+
+    <form id="forumForm" class="forum-form hidden">
+      <textarea id="forumText" placeholder="¿Qué querés compartir?" rows="3" required></textarea>
+      <button type="submit">Publicar</button>
+    </form>
+
+    <div id="forumPosts" class="forum-posts"></div>
+  </section>
+
+  <!-- NOTICIAS -->
+  <section id="news" class="page">
+    <h2>Últimas noticias y tendencias</h2>
+    <div class="news-grid" id="newsGrid"></div>
+  </section>
+
+  <!-- CUENTA (registro / login) -->
+  <section id="account" class="page">
+    <div id="loggedOutView">
+      <div class="auth-grid">
+        <div class="auth-card">
+          <h2>Iniciar sesión</h2>
+          <form id="loginForm" class="auth-form">
+            <label>Usuario
+              <input type="text" id="loginUsername" required autocomplete="username">
+            </label>
+            <label>Contraseña
+              <input type="password" id="loginPassword" required autocomplete="current-password">
+            </label>
+            <button type="submit">Iniciar sesión</button>
+            <p class="auth-error" id="loginError"></p>
+          </form>
+        </div>
+
+        <div class="auth-card">
+          <h2>Registrarse</h2>
+          <form id="registerForm" class="auth-form">
+            <label>Usuario
+              <input type="text" id="registerUsername" required autocomplete="username">
+            </label>
+            <label>Email
+              <input type="email" id="registerEmail" required autocomplete="email">
+            </label>
+            <label>Contraseña
+              <input type="password" id="registerPassword" required autocomplete="new-password">
+            </label>
+            <button type="submit">Crear cuenta</button>
+            <p class="auth-error" id="registerError"></p>
+            <p class="auth-success" id="registerSuccess"></p>
+          </form>
+        </div>
+      </div>
+      <p class="demo-note">Nota: este es un sitio de demostración. El registro/inicio de sesión se guarda solo en tu navegador (localStorage) y no debe usarse con contraseñas reales.</p>
+    </div>
+
+    <div id="loggedInView" class="hidden">
+      <h2>Tu cuenta</h2>
+      <p id="accountWelcome"></p>
+      <button id="logoutBtn">Cerrar sesión</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Modal letra de canción -->
+<div id="lyricsModal" class="modal hidden">
+  <div class="modal-content">
+    <button class="modal-close" id="lyricsModalClose">&times;</button>
+    <h3 id="lyricsModalTitle"></h3>
+    <p id="lyricsModalPlaceholder" class="lyrics-placeholder"></p>
+    <a id="lyricsModalLink" href="#" target="_blank" rel="noopener noreferrer" class="genius-link">Ver letra en Genius &#8599;</a>
+  </div>
+</div>
+
+<footer>
+  <p>Sitio de fans no oficial. Todas las marcas y música pertenecen a sus respectivos dueños.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/carousel.js"></script>
+<script src="js/discography.js"></script>
+<script src="js/forum.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
